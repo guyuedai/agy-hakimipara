@@ -146,6 +146,76 @@ function checkOneBotHttpStatus(urlStr, timeoutMs = 1200) {
   });
 }
 
+export function detectSnowLumaActiveAccounts(dirPath) {
+  if (!dirPath) return { ok: false, logFile: '', activeUins: [], activeAccounts: [] };
+  const logsDir = path.join(dirPath, 'logs');
+  let files = [];
+  try {
+    files = fs.readdirSync(logsDir)
+      .filter((n) => /^snowluma-\d{4}-\d{2}-\d{2}\.log$/i.test(n))
+      .sort()
+      .reverse();
+  } catch {
+    return { ok: false, logFile: '', activeUins: [], activeAccounts: [] };
+  }
+  if (files.length === 0) {
+    return { ok: false, logFile: '', activeUins: [], activeAccounts: [] };
+  }
+
+  const MAX_TAIL_BYTES = 512 * 1024;
+  const latestFile = path.join(logsDir, files[0]);
+  let text = '';
+  try {
+    const st = fs.statSync(latestFile);
+    const size = st.size;
+    const readSize = Math.min(size, MAX_TAIL_BYTES);
+    const start = Math.max(0, size - readSize);
+    const fd = fs.openSync(latestFile, 'r');
+    try {
+      const buf = Buffer.alloc(readSize);
+      fs.readSync(fd, buf, 0, readSize, start);
+      text = buf.toString('utf8');
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return { ok: false, logFile: latestFile, activeUins: [], activeAccounts: [] };
+  }
+
+  const activeSet = new Set();
+  const nickByUin = new Map();
+  for (const rawLine of text.split(/\r?\n/)) {
+    if (!rawLine) continue;
+    if (rawLine.includes('[App] SnowLuma starting')) {
+      activeSet.clear();
+      continue;
+    }
+    let m = rawLine.match(/\[Hook\]\s+login detected:\s+PID=\d+\s+UIN=(\d+)/i);
+    if (m) { activeSet.add(m[1]); continue; }
+    m = rawLine.match(/\[(?:Bridge|OneBot)\]\s+session started:\s+UIN=(\d+)/i);
+    if (m) { activeSet.add(m[1]); continue; }
+    m = rawLine.match(/\[(?:Bridge|OneBot)\]\s+session closed:\s+UIN=(\d+)/i);
+    if (m) { activeSet.delete(m[1]); continue; }
+    m = rawLine.match(/\[Bridge\]\s+self info[^:]*:\s+UIN=(\d+)\b.*?nickname=(.+)$/i);
+    if (m) {
+      const nick = String(m[2] || '').trim();
+      if (nick) nickByUin.set(m[1], nick);
+    }
+  }
+
+  const activeUins = [...activeSet];
+  const activeAccounts = activeUins.map((uin) => ({
+    uin,
+    nickname: nickByUin.get(uin) || '',
+  }));
+  return {
+    ok: true,
+    logFile: files[0],
+    activeUins,
+    activeAccounts,
+  };
+}
+
 export async function probeSnowLumaQuick(slCfg = {}) {
   const webuiUrl = slCfg.webuiUrl || `http://127.0.0.1:${slCfg.webuiPort || 5099}`;
   const httpPort = Number(slCfg.onebotHttpPort) || 3000;
@@ -235,10 +305,26 @@ export async function sendDesktopNotification(title, message) {
 }
 
 function resolveHakimiDataDir() {
-  const realHome = process.env.USERPROFILE && !process.env.USERPROFILE.includes('plugin-sandbox-home')
-    ? process.env.USERPROFILE
-    : path.resolve(os.homedir(), '..', '..', '..');
-  return path.join(realHome, '.gemini', 'agy-hakimipara');
+  const candidates = [];
+  if (process.env.QQ_CAT_DATA_DIR) {
+    candidates.push(path.resolve(process.env.QQ_CAT_DATA_DIR));
+  }
+  const home = os.homedir();
+  const normHome = home.replace(/\\/g, '/').replace(/\/+$/, '');
+  if (/\/state\/plugin-sandbox-home$/i.test(normHome)) {
+    candidates.push(path.resolve(home, '..', '..'));
+  }
+  if (process.env.USERPROFILE && !process.env.USERPROFILE.includes('plugin-sandbox-home')) {
+    candidates.push(path.join(process.env.USERPROFILE, '.gemini', 'agy-hakimipara'));
+  }
+  candidates.push(path.join(home, '.gemini', 'agy-hakimipara'));
+  candidates.push(path.resolve(home, '..', '..'));
+  for (const dir of candidates) {
+    try {
+      if (dir && fs.existsSync(path.join(dir, 'state', 'console-token'))) return dir;
+    } catch {}
+  }
+  return candidates[0] || path.join(home, '.gemini', 'agy-hakimipara');
 }
 
 function readConsoleEndpoint() {
