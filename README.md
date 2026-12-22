@@ -1,6 +1,6 @@
 # AGY哈基米控制台 · 官方插件市场索引分支 (`mods-registry`)
 
-> 本分支为独立 orphan 分支，托管 `LeisureLake/agy-hakimipara` 插件商店的精选扩展包与 `index.json` 索引。
+> 本分支为独立 orphan 分支，托管 `guyuedai/agy-hakimipara` 插件商店的精选扩展包与 `index.json` 索引。
 > 所有 `test-*` 仅测试用占位包均已剔除；每个扩展包均通过 `scripts/market-check.mjs` 静态安全与能力审计。
 
 - 索引地址：`https://raw.githubusercontent.com/LeisureLake/agy-hakimipara/mods-registry/index.json`
@@ -12,7 +12,7 @@
 | `cat-farm` | 猫猫农场（测试中） | `1.2.2` | `daily` (猫猫农场（测试中）) | `filesystem, network, onebot` | `1785489 B` |
 | `fluidsynth-composer` | FluidSynth · AI 编曲工坊 | `1.3.0` | `daily` (AI 编曲工坊) | `process, filesystem, network, onebot` | `41121 B` |
 | `game-watch` | 基米 · 话题跟进 | `2.2.0` | `daily` (话题跟进) | `network, filesystem` | `33588 B` |
-| `hakimi-autostart-launcher` | 伴随自启 · 全家桶极速启动器 | `1.0.1` | `ops` (全家桶自启) | `process, filesystem, network` | `29820 B` |
+| `hakimi-autostart-launcher` | 伴随自启 · 全家桶极速启动器 | `1.0.1` | `ops` (全家桶自启) | `process, filesystem, network` | `30169 B` |
 | `hakimi-heart` | 哈基米之心 | `2.0.0` | `daily` (哈基米之心) | `filesystem` | `18904 B` |
 | `heybox-community` | 小黑盒社区 · 混合 MCP、逛贴与记忆联动 | `2.0.0` | `channels` (小黑盒社区) | `network, filesystem, process, external-mcp` | `53311 B` |
 | `live-keyword-watch` | 日常围观 · 关键词哨兵 | `1.0.0` | `daily` (关键词哨兵) | `none` | `2744 B` |
@@ -30,9 +30,9 @@
 
 ## 开发与投稿规范（v4.1.6+）
 
-> 完整规范请查阅主分支文档：[插件开发与投稿规范 (EXTENSION_AUTHORING.md)](https://github.com/LeisureLake/agy-hakimipara/blob/main/docs/guides/EXTENSION_AUTHORING.md)
+> 完整规范请查阅主分支文档：[插件开发与投稿规范 (EXTENSION_AUTHORING.md)](https://github.com/guyuedai/agy-hakimipara/blob/main/docs/guides/EXTENSION_AUTHORING.md)
 
 - **目录必填文件**：`extensions/<id>/` 下必须包含 `extension.json`、`index.mjs`（或 `index.js`）、`README.md`、`LICENSE`，且 `extension.json` 的 `id` 需匹配 `/^[a-z][a-z0-9-]{1,39}$/` 并与目录名一致（禁止软链接、代码混淆与硬编码密钥）。
 - **模块与能力对齐**：`module` 须填 `daily`（日常工作台）/ `behavior`（聊天行为）/ `channels`（接入与频道）/ `ops`（管理与运维）；`capabilities` 数组必须与源码用到的 `network` / `filesystem` / `process` / `dynamic-code` / `plugin-config` / `onebot` / `external-mcp` 严格对齐。
 - **v4.1.6+ 通用扩展原语**：支持通过 `setupGuide.panelAction` + `postMessage` 在控制台内嵌 `<iframe sandbox="allow-scripts">` 可视化面板（HTML ≤ 512KB，物理隔离 Token），以及在 `hooks.onBeforeWake` 中依据 `isOwnerSession` 与 `recentUserText` 按话题按需返回 `extraPrompt`（闲聊 0 额外 Token）。
-- **零冲突投稿（推荐）**：在控制台「插件商店 → 发布到 GitHub MOD 仓库」免先安装直选源码或 `.zip` 提交纯源码 PR（仅改动 `extensions/<id>/*`，合并后由 Actions 自动打包更新 `packages/`、`index.json` 与本文件）；也支持提交标题以 `[MOD投稿]` 开头的 Issue 并上传 `.zip` 附件由机器人只读审查，发布需合并源码 PR。
+- **零冲突投稿（推荐）**：在控制台「插件商店 → 发布到 GitHub MOD 仓库」免先安装直选源码或 `.zip` 提交纯源码 PR（仅改动 `extensions/<id>/*`，合并后由 Actions 自动打包更新 `packages/`、`index.json` 与本文件）；也支持提交标题以 `[MOD投稿]` 开头的 Issue 并上传 `.zip` 附件由机器人自动审计上架。

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T08:36:25.843Z",
+  "generatedAt": "2026-12-22T13:27:31.497Z",
   "assetsBase": "https://raw.githubusercontent.com/LeisureLake/agy-hakimipara/mods-registry/",
   "modules": [
     {
@@ -96,7 +96,8 @@
       "path": "packages/fluidsynth-composer-v1.3.0.zip",
       "sha256": "c8ac29de7f6e7bb564e142e27dce29599e7dea4816d7ddc13471035641c7bf55",
       "sizeBytes": 41121,
-      "publishedAt": "2026-12-13"
+      "publishedAt": "2026-12-13",
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "game-watch",
@@ -156,10 +157,10 @@
         "network"
       ],
       "path": "packages/hakimi-autostart-launcher-v1.0.1.zip",
-      "sha256": "d8a6237a1c93e9eda293c4fa8db9daf9a054deb4462b5401d2dfc8bc7d14cca2",
-      "sizeBytes": 29820,
+      "sha256": "8538f9cfc523897fc7b5f006a1b901cb6354d74b4abe9c2530108bdff8fa6e40",
+      "sizeBytes": 30169,
       "publishedAt": "2026-12-20",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "hakimi-heart",
@@ -169,23 +170,21 @@
       "module": "daily",
       "capsuleId": "hakimi-heart",
       "capsuleLabel": "哈基米之心",
+      "tags": [],
       "author": "HAKIMI☆PARA Community",
       "license": "MIT",
+      "homepage": "",
       "api": 1,
       "minPluginVersion": "4.2.0",
+      "requires": [],
       "capabilities": [
         "filesystem"
-      ],
-      "requires": [],
-      "tags": [
-        "人格成长",
-        "手记",
-        "主人私聊"
       ],
       "path": "packages/hakimi-heart-v2.0.0.zip",
       "sha256": "11387bef0f622b880877879bcbf21faa13008e49899fe99069663345baaba0d6",
       "sizeBytes": 18904,
-      "publishedAt": "2026-12-19"
+      "publishedAt": "2026-12-19",
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "heybox-community",
@@ -244,7 +243,8 @@
       "path": "packages/live-keyword-watch-v1.0.0.zip",
       "sha256": "d14c5a8ae34c1135a4117f62b3a624523eaf5f79b7b52a1a5885a2025bfdd76e",
       "sizeBytes": 2744,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "napcat-assistant",
@@ -299,7 +299,8 @@
       "path": "packages/ops-ping-doctor-v1.0.0.zip",
       "sha256": "18caa6c2748ac8141a04d40e8ddb375dd1f4517a0a977d55a847892f93c81fe3",
       "sizeBytes": 2133,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "overview-quick-notes",
@@ -324,7 +325,8 @@
       "path": "packages/overview-quick-notes-v1.0.0.zip",
       "sha256": "a9d174515c2fd4798766bdec9030170c53ed2f34cb0b55e2393b6858c40b2364",
       "sizeBytes": 2617,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "persona-fortune",
@@ -349,7 +351,8 @@
       "path": "packages/persona-fortune-v1.0.0.zip",
       "sha256": "33df98c0d16a9da04a8c34f3799fdd3988da2ca94f2be54d758a09e8ef155eac",
       "sizeBytes": 2608,
-      "publishedAt": "2026-12-10"
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "qq-file-bridge",
